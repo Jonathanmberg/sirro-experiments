@@ -1,0 +1,43 @@
+{
+  "arm": "open-bare",
+  "run": "run-06",
+  "model": "qwen3-coder-30b",
+  "build": {
+    "wall_time_s": 415.6,
+    "wall_time_min": 6.9,
+    "hit_time_limit": false,
+    "turns": 29,
+    "finished_without_error": true,
+    "input_tokens": 841916,
+    "output_tokens": 19047,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "total_tokens": 860963,
+    "cost_usd": 0.068,
+    "cost_basis": "GPU time at $0.59/h (RunPod A40)",
+    "sirro_tool_calls": 0,
+    "sirro_calls": []
+  },
+  "replay": {
+    "page_served_at_root": true,
+    "steps_ok": 16,
+    "steps_total": 17,
+    "failed_steps": [
+      "A lists the lines in the note: locator.click: Timeout 2500ms exceeded."
+    ],
+    "final_state_from_snapshot_hook": "out of sync",
+    "final_frames": {
+      "pct_pixels_differ": 7.0,
+      "windows_look_identical": false,
+      "pct_pixels_with_content_in_A": 7.7,
+      "method": "final frame of A vs B, 320x180 RGB, below toolbar, any channel |delta|>30; <0.5% = identical"
+    },
+    "seconds_to_sync_after_reconnect": null
+  },
+  "files": {
+    "window_A": "recording/A.mp4",
+    "window_B": "recording/B.mp4",
+    "transcript": "transcript.jsonl",
+    "code": "app/"
+  }
+}

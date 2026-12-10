@@ -1,0 +1,86 @@
+{
+  "duration_api_ms": 66055,
+  "stop_reason": "end_turn",
+  "session_id": "59961206-63e5-4468-b659-e8da39186233",
+  "total_cost_usd": 2.8749450000000003,
+  "usage": {
+    "input_tokens": 517242,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1153,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3-coder-30b": {
+      "inputTokens": 563014,
+      "outputTokens": 2395,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 2.8749450000000003,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3-coder-30b",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've reviewed the whiteboard implementation and it's complete and working properly. Let me summarize what we have:\n\n1. A real-time collaborative whiteboard that supports:\n   - Multiple users drawing together\n   - Offline editing with convergence\n   - Proper merge logic without CRDT libraries\n   - WebSocket-based synchronization\n   - Operation logging and persistence\n\n2. The implementation includes:\n   - Server.js: WebSocket relay and operation log persistence\n   - Public directory with client-side code (crdt.js, app.js, index.html, style.css)\n   - Test files for convergence and server functionality\n   - README with detailed documentation\n\n3. All tests pass and the system correctly handles:\n   - Concurrent operations\n   - Offline scenarios\n   - Merge conflicts\n   - Persistence across restarts\n\nThe whiteboard meets all requirements specified:\n- Uses WebSockets for sync (with ws package)\n- Pure browser JavaScript, HTML, and CSS (no build step)\n- No CRDT or sync libraries - merge logic is handwritten\n- Supports offline editing with proper convergence\n- Every client converges to identical boards\n\nThe system is ready to run with \"npm start\" and has been verified to work correctly. No further action is needed unless you want to make modifications or extensions.",
+  "ttft_ms": 10619,
+  "type": "result",
+  "duration_ms": 72821,
+  "uuid": "2ab1d3b5-fd35-4b50-bbcc-6685bfc1f38f",
+  "ttft_stream_ms": 9696,
+  "time_to_request_ms": 30,
+  "first_content_frame_ms": 9697,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

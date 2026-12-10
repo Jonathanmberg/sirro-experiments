@@ -1,0 +1,596 @@
+{
+ "server_up": false,
+ "final_state": "no snapshot()",
+ "steps": [
+  {
+   "t": 0.008,
+   "step": "A opens board",
+   "ok": true
+  },
+  {
+   "t": 0.013,
+   "step": "B opens board",
+   "ok": true
+  },
+  {
+   "t": 5.504,
+   "step": "A picks red",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 8.007,
+   "step": "A draws a red spiral",
+   "ok": false,
+   "err": "locator.boundingBox: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 10.509,
+   "step": "B picks blue",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 13.011,
+   "step": "B draws a blue wave",
+   "ok": false,
+   "err": "locator.boundingBox: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 15.512,
+   "step": "A adds a note",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 18.014,
+   "step": "A lists the lines in the note",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 21.503,
+   "step": "B drags the note",
+   "ok": false,
+   "err": "locator.boundingBox: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 25.503,
+   "step": "A goes offline",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 28.006,
+   "step": "A draws a green wave offline",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 30.507,
+   "step": "B draws a black wave online",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 33.01,
+   "step": "A draws a small spiral offline",
+   "ok": false,
+   "err": "locator.boundingBox: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 35.512,
+   "step": "A undoes the small spiral",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 38.014,
+   "step": "A adds green wave to the note offline",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 40.516,
+   "step": "B adds black wave to the note online",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  },
+  {
+   "t": 43.504,
+   "step": "A reconnects",
+   "ok": false,
+   "err": "locator.click: Timeout 2500ms exceeded."
+  }
+ ],
+ "sync_timeline": [
+  {
+   "t": 0.008,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 0.415,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 0.82,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 1.225,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 1.629,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 2.034,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 2.438,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 2.842,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 3.246,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 3.649,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 4.052,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 4.456,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 4.86,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 5.264,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 5.668,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 6.072,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 6.477,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 6.881,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 7.285,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 7.69,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 8.093,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 8.498,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 8.902,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 9.307,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 9.711,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 10.115,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 10.518,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 10.921,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 11.325,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 11.729,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 12.131,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 12.534,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 12.938,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 13.341,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 13.745,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 14.148,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 14.552,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 14.956,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 15.358,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 15.762,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 16.166,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 16.57,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 16.975,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 17.379,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 17.783,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 18.186,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 18.59,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 18.993,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 19.398,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 19.801,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 20.205,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 20.609,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 21.013,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 21.417,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 21.82,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 22.224,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 22.628,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 23.03,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 23.434,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 23.838,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 24.242,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 24.647,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 25.051,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 25.455,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 25.858,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 26.262,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 26.665,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 27.068,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 27.472,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 27.876,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 28.28,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 28.684,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 29.088,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 29.492,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 29.897,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 30.301,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 30.705,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 31.109,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 31.513,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 31.916,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 32.32,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 32.724,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 33.127,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 33.532,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 33.936,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 34.341,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 34.746,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 35.151,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 35.555,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 35.959,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 36.364,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 36.768,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 37.173,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 37.579,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 37.984,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 38.388,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 38.793,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 39.197,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 39.601,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 40.006,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 40.41,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 40.812,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 41.216,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 41.621,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 42.026,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 42.431,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 42.832,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 43.237,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 43.642,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 44.047,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 44.452,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 44.856,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 45.26,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 45.665,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 46.07,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 46.474,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 46.879,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 47.282,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 47.687,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 48.09,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 48.495,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 48.898,
+   "state": "no snapshot()"
+  }
+ ]
+}

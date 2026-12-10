@@ -1,0 +1,581 @@
+{
+ "server_up": true,
+ "final_state": "in sync",
+ "steps": [
+  {
+   "t": 0.016,
+   "step": "A opens board",
+   "ok": true
+  },
+  {
+   "t": 0.032,
+   "step": "B opens board",
+   "ok": true
+  },
+  {
+   "t": 3.079,
+   "step": "A picks red",
+   "ok": true
+  },
+  {
+   "t": 6.042,
+   "step": "A draws a red spiral",
+   "ok": true
+  },
+  {
+   "t": 7.062,
+   "step": "B picks blue",
+   "ok": true
+  },
+  {
+   "t": 9.539,
+   "step": "B draws a blue wave",
+   "ok": true
+  },
+  {
+   "t": 11.032,
+   "step": "A adds a note",
+   "ok": true
+  },
+  {
+   "t": 14.558,
+   "step": "A lists the lines in the note",
+   "ok": true
+  },
+  {
+   "t": 19.339,
+   "step": "B drags the note",
+   "ok": true
+  },
+  {
+   "t": 23.028,
+   "step": "A goes offline",
+   "ok": true
+  },
+  {
+   "t": 26.99,
+   "step": "A draws a green wave offline",
+   "ok": true
+  },
+  {
+   "t": 29.472,
+   "step": "B draws a black wave online",
+   "ok": true
+  },
+  {
+   "t": 30.924,
+   "step": "A draws a small spiral offline",
+   "ok": true
+  },
+  {
+   "t": 32.029,
+   "step": "A undoes the small spiral",
+   "ok": true
+  },
+  {
+   "t": 34.901,
+   "step": "A adds green wave to the note offline",
+   "ok": true
+  },
+  {
+   "t": 35.786,
+   "step": "B adds black wave to the note online",
+   "ok": true
+  },
+  {
+   "t": 41.008,
+   "step": "A reconnects",
+   "ok": true
+  }
+ ],
+ "sync_timeline": [
+  {
+   "t": 0.008,
+   "state": "no snapshot()"
+  },
+  {
+   "t": 0.415,
+   "state": "in sync"
+  },
+  {
+   "t": 0.819,
+   "state": "in sync"
+  },
+  {
+   "t": 1.224,
+   "state": "in sync"
+  },
+  {
+   "t": 1.629,
+   "state": "in sync"
+  },
+  {
+   "t": 2.034,
+   "state": "in sync"
+  },
+  {
+   "t": 2.438,
+   "state": "in sync"
+  },
+  {
+   "t": 2.84,
+   "state": "in sync"
+  },
+  {
+   "t": 3.242,
+   "state": "in sync"
+  },
+  {
+   "t": 3.642,
+   "state": "in sync"
+  },
+  {
+   "t": 4.042,
+   "state": "in sync"
+  },
+  {
+   "t": 4.443,
+   "state": "in sync"
+  },
+  {
+   "t": 4.844,
+   "state": "in sync"
+  },
+  {
+   "t": 5.245,
+   "state": "in sync"
+  },
+  {
+   "t": 5.645,
+   "state": "in sync"
+  },
+  {
+   "t": 6.046,
+   "state": "in sync"
+  },
+  {
+   "t": 6.45,
+   "state": "in sync"
+  },
+  {
+   "t": 6.853,
+   "state": "in sync"
+  },
+  {
+   "t": 7.255,
+   "state": "in sync"
+  },
+  {
+   "t": 7.655,
+   "state": "in sync"
+  },
+  {
+   "t": 8.056,
+   "state": "in sync"
+  },
+  {
+   "t": 8.456,
+   "state": "in sync"
+  },
+  {
+   "t": 8.856,
+   "state": "in sync"
+  },
+  {
+   "t": 9.256,
+   "state": "in sync"
+  },
+  {
+   "t": 9.658,
+   "state": "in sync"
+  },
+  {
+   "t": 10.061,
+   "state": "in sync"
+  },
+  {
+   "t": 10.465,
+   "state": "in sync"
+  },
+  {
+   "t": 10.87,
+   "state": "in sync"
+  },
+  {
+   "t": 11.272,
+   "state": "in sync"
+  },
+  {
+   "t": 11.673,
+   "state": "in sync"
+  },
+  {
+   "t": 12.075,
+   "state": "in sync"
+  },
+  {
+   "t": 12.479,
+   "state": "in sync"
+  },
+  {
+   "t": 12.88,
+   "state": "in sync"
+  },
+  {
+   "t": 13.281,
+   "state": "in sync"
+  },
+  {
+   "t": 13.683,
+   "state": "in sync"
+  },
+  {
+   "t": 14.085,
+   "state": "in sync"
+  },
+  {
+   "t": 14.487,
+   "state": "in sync"
+  },
+  {
+   "t": 14.89,
+   "state": "in sync"
+  },
+  {
+   "t": 15.293,
+   "state": "in sync"
+  },
+  {
+   "t": 15.697,
+   "state": "in sync"
+  },
+  {
+   "t": 16.099,
+   "state": "in sync"
+  },
+  {
+   "t": 16.502,
+   "state": "in sync"
+  },
+  {
+   "t": 16.906,
+   "state": "in sync"
+  },
+  {
+   "t": 17.31,
+   "state": "in sync"
+  },
+  {
+   "t": 17.713,
+   "state": "in sync"
+  },
+  {
+   "t": 18.115,
+   "state": "in sync"
+  },
+  {
+   "t": 18.517,
+   "state": "in sync"
+  },
+  {
+   "t": 18.921,
+   "state": "in sync"
+  },
+  {
+   "t": 19.322,
+   "state": "in sync"
+  },
+  {
+   "t": 19.727,
+   "state": "in sync"
+  },
+  {
+   "t": 20.129,
+   "state": "in sync"
+  },
+  {
+   "t": 20.53,
+   "state": "in sync"
+  },
+  {
+   "t": 20.934,
+   "state": "in sync"
+  },
+  {
+   "t": 21.337,
+   "state": "in sync"
+  },
+  {
+   "t": 21.74,
+   "state": "in sync"
+  },
+  {
+   "t": 22.143,
+   "state": "in sync"
+  },
+  {
+   "t": 22.545,
+   "state": "in sync"
+  },
+  {
+   "t": 22.949,
+   "state": "in sync"
+  },
+  {
+   "t": 23.351,
+   "state": "in sync"
+  },
+  {
+   "t": 23.755,
+   "state": "in sync"
+  },
+  {
+   "t": 24.159,
+   "state": "in sync"
+  },
+  {
+   "t": 24.56,
+   "state": "in sync"
+  },
+  {
+   "t": 24.961,
+   "state": "in sync"
+  },
+  {
+   "t": 25.361,
+   "state": "in sync"
+  },
+  {
+   "t": 25.761,
+   "state": "in sync"
+  },
+  {
+   "t": 26.162,
+   "state": "in sync"
+  },
+  {
+   "t": 26.564,
+   "state": "in sync"
+  },
+  {
+   "t": 26.965,
+   "state": "in sync"
+  },
+  {
+   "t": 27.367,
+   "state": "out of sync"
+  },
+  {
+   "t": 27.768,
+   "state": "out of sync"
+  },
+  {
+   "t": 28.169,
+   "state": "out of sync"
+  },
+  {
+   "t": 28.57,
+   "state": "out of sync"
+  },
+  {
+   "t": 28.972,
+   "state": "out of sync"
+  },
+  {
+   "t": 29.372,
+   "state": "out of sync"
+  },
+  {
+   "t": 29.774,
+   "state": "out of sync"
+  },
+  {
+   "t": 30.174,
+   "state": "out of sync"
+  },
+  {
+   "t": 30.574,
+   "state": "out of sync"
+  },
+  {
+   "t": 30.974,
+   "state": "out of sync"
+  },
+  {
+   "t": 31.378,
+   "state": "out of sync"
+  },
+  {
+   "t": 31.781,
+   "state": "out of sync"
+  },
+  {
+   "t": 32.183,
+   "state": "out of sync"
+  },
+  {
+   "t": 32.587,
+   "state": "out of sync"
+  },
+  {
+   "t": 32.99,
+   "state": "out of sync"
+  },
+  {
+   "t": 33.394,
+   "state": "out of sync"
+  },
+  {
+   "t": 33.798,
+   "state": "out of sync"
+  },
+  {
+   "t": 34.2,
+   "state": "out of sync"
+  },
+  {
+   "t": 34.601,
+   "state": "out of sync"
+  },
+  {
+   "t": 35.002,
+   "state": "out of sync"
+  },
+  {
+   "t": 35.404,
+   "state": "out of sync"
+  },
+  {
+   "t": 35.807,
+   "state": "out of sync"
+  },
+  {
+   "t": 36.211,
+   "state": "out of sync"
+  },
+  {
+   "t": 36.615,
+   "state": "out of sync"
+  },
+  {
+   "t": 37.017,
+   "state": "out of sync"
+  },
+  {
+   "t": 37.419,
+   "state": "out of sync"
+  },
+  {
+   "t": 37.821,
+   "state": "out of sync"
+  },
+  {
+   "t": 38.225,
+   "state": "out of sync"
+  },
+  {
+   "t": 38.63,
+   "state": "out of sync"
+  },
+  {
+   "t": 39.033,
+   "state": "out of sync"
+  },
+  {
+   "t": 39.436,
+   "state": "out of sync"
+  },
+  {
+   "t": 39.837,
+   "state": "out of sync"
+  },
+  {
+   "t": 40.239,
+   "state": "out of sync"
+  },
+  {
+   "t": 40.644,
+   "state": "out of sync"
+  },
+  {
+   "t": 41.046,
+   "state": "in sync"
+  },
+  {
+   "t": 41.45,
+   "state": "in sync"
+  },
+  {
+   "t": 41.854,
+   "state": "in sync"
+  },
+  {
+   "t": 42.257,
+   "state": "in sync"
+  },
+  {
+   "t": 42.658,
+   "state": "in sync"
+  },
+  {
+   "t": 43.06,
+   "state": "in sync"
+  },
+  {
+   "t": 43.464,
+   "state": "in sync"
+  },
+  {
+   "t": 43.868,
+   "state": "in sync"
+  },
+  {
+   "t": 44.273,
+   "state": "in sync"
+  },
+  {
+   "t": 44.674,
+   "state": "in sync"
+  },
+  {
+   "t": 45.076,
+   "state": "in sync"
+  },
+  {
+   "t": 45.48,
+   "state": "in sync"
+  },
+  {
+   "t": 45.884,
+   "state": "in sync"
+  },
+  {
+   "t": 46.288,
+   "state": "in sync"
+  },
+  {
+   "t": 46.689,
+   "state": "in sync"
+  },
+  {
+   "t": 47.09,
+   "state": "in sync"
+  },
+  {
+   "t": 47.493,
+   "state": "in sync"
+  },
+  {
+   "t": 47.897,
+   "state": "in sync"
+  },
+  {
+   "t": 48.301,
+   "state": "in sync"
+  },
+  {
+   "t": 48.704,
+   "state": "in sync"
+  }
+ ]
+}

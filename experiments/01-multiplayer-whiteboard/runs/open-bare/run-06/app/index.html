@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Whiteboard</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="toolbar">
+        <div class="color-palette">
+            <button class="color-btn" data-color="#111111" title="Black"></button>
+            <button class="color-btn" data-color="#e63946" title="Red"></button>
+            <button class="color-btn" data-color="#1d70e0" title="Blue"></button>
+            <button class="color-btn" data-color="#2a9d4b" title="Green"></button>
+        </div>
+        <button data-testid="add-note" class="tool-btn">Add Note</button>
+        <button data-testid="undo" class="tool-btn">Undo</button>
+        <button data-testid="offline-toggle" class="tool-btn">Toggle Offline</button>
+        <span data-testid="status" class="status">online</span>
+    </div>
+
+    <canvas id="board"></canvas>
+
+    <script src="/client.js"></script>
+</body>
+</html>

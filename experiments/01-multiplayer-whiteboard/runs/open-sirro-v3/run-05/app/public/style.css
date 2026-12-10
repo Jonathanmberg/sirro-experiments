@@ -1,0 +1,134 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #fafaf7;
+}
+
+#board {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#notes, #cursors {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- toolbar ---------- */
+
+#toolbar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid #e2e2dc;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  z-index: 10;
+  user-select: none;
+}
+
+#toolbar button {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 10px;
+  border: 1px solid #d6d6d0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+#toolbar button:hover { background: #f3f3ee; }
+
+.colors { display: flex; gap: 6px; }
+#toolbar button.color {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #ccc;
+}
+#toolbar button.color.selected { box-shadow: 0 0 0 2px var(--c); }
+
+.sep { width: 1px; align-self: stretch; background: #e2e2dc; }
+
+#status {
+  font-size: 13px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #fff;
+  background: #2a9d4b;
+}
+#status[data-state="offline"] { background: #999; }
+
+#me { font-size: 13px; font-weight: 600; }
+
+/* ---------- notes ---------- */
+
+.note {
+  position: absolute;
+  width: 180px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  background: #fff3a8;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  pointer-events: auto;
+}
+
+.note-header {
+  height: 22px;
+  flex: none;
+  border-radius: 6px 6px 0 0;
+  background: rgba(0, 0, 0, 0.07);
+  cursor: grab;
+  touch-action: none;
+}
+.note-header:active { cursor: grabbing; }
+
+.note-text {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+  cursor: text;
+}
+
+/* ---------- presence ---------- */
+
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 60ms linear;
+}
+.cursor svg { display: block; }
+.cursor .label {
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+}

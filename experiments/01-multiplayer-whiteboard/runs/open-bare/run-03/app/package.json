@@ -1,0 +1,16 @@
+{
+  "name": "multiplayer-whiteboard",
+  "version": "1.0.0",
+  "description": "A real-time collaborative whiteboard that survives going offline",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "ws": "^8.17.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

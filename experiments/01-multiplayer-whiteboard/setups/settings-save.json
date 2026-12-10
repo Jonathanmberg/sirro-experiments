@@ -1,0 +1,1 @@
+{ "permissions": { "defaultMode": "acceptEdits", "allow": ["Bash(curl:*)", "Read", "mcp__sirro-demo"] } }

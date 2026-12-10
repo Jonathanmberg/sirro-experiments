@@ -1,0 +1,57 @@
+{
+  "arm": "open-bare",
+  "run": "run-02",
+  "model": "qwen3-coder-30b",
+  "build": {
+    "wall_time_s": 152.9,
+    "wall_time_min": 2.5,
+    "hit_time_limit": false,
+    "turns": 22,
+    "finished_without_error": true,
+    "input_tokens": 488884,
+    "output_tokens": 9911,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "total_tokens": 498795,
+    "cost_usd": 0.025,
+    "cost_basis": "GPU time at $0.59/h (RunPod A40)",
+    "sirro_tool_calls": 0,
+    "sirro_calls": []
+  },
+  "replay": {
+    "page_served_at_root": false,
+    "steps_ok": 2,
+    "steps_total": 17,
+    "failed_steps": [
+      "A picks red: locator.click: Timeout 2500ms exceeded.",
+      "A draws a red spiral: locator.boundingBox: Timeout 2500ms exceeded.",
+      "B picks blue: locator.click: Timeout 2500ms exceeded.",
+      "B draws a blue wave: locator.boundingBox: Timeout 2500ms exceeded.",
+      "A adds a note: locator.click: Timeout 2500ms exceeded.",
+      "A lists the lines in the note: locator.click: Timeout 2500ms exceeded.",
+      "B drags the note: locator.boundingBox: Timeout 2500ms exceeded.",
+      "A goes offline: locator.click: Timeout 2500ms exceeded.",
+      "A draws a green wave offline: locator.click: Timeout 2500ms exceeded.",
+      "B draws a black wave online: locator.click: Timeout 2500ms exceeded.",
+      "A draws a small spiral offline: locator.boundingBox: Timeout 2500ms exceeded.",
+      "A undoes the small spiral: locator.click: Timeout 2500ms exceeded.",
+      "A adds green wave to the note offline: locator.click: Timeout 2500ms exceeded.",
+      "B adds black wave to the note online: locator.click: Timeout 2500ms exceeded.",
+      "A reconnects: locator.click: Timeout 2500ms exceeded."
+    ],
+    "final_state_from_snapshot_hook": "no snapshot()",
+    "final_frames": {
+      "pct_pixels_differ": 0.26,
+      "windows_look_identical": true,
+      "pct_pixels_with_content_in_A": 0.26,
+      "method": "final frame of A vs B, 320x180 RGB, below toolbar, any channel |delta|>30; <0.5% = identical"
+    },
+    "seconds_to_sync_after_reconnect": null
+  },
+  "files": {
+    "window_A": "recording/A.mp4",
+    "window_B": "recording/B.mp4",
+    "transcript": "transcript.jsonl",
+    "code": "app/"
+  }
+}

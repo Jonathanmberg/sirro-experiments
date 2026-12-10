@@ -1,0 +1,137 @@
+{
+  "arm": "open-sirro-v3",
+  "run": "run-04",
+  "model": "qwen3-coder-30b",
+  "build": {
+    "wall_time_s": 324.0,
+    "wall_time_min": 5.4,
+    "hit_time_limit": false,
+    "turns": 24,
+    "finished_without_error": true,
+    "input_tokens": 870323,
+    "output_tokens": 3328,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "total_tokens": 873651,
+    "cost_usd": 0.053,
+    "cost_basis": "GPU time at $0.59/h (RunPod A40)",
+    "sirro_tool_calls": 3,
+    "sirro_calls": [
+      {
+        "tool": "mcp__sirro-demo__sirro_context",
+        "input": {
+          "task": "a live multiplayer whiteboard that survives going offline"
+        }
+      },
+      {
+        "tool": "mcp__sirro-demo__sirro_playbook_start",
+        "input": {
+          "name": "whiteboard-assembly"
+        }
+      },
+      {
+        "tool": "mcp__sirro-demo__sirro_playbook_finish",
+        "input": {
+          "runId": "a84a322d-4eb5-4ac7-8525-b6949b18d623",
+          "outcome": "passed",
+          "evidence": [
+            "package.json: OK ... README.md: OK",
+            "6 merge tests passed ... ok - relay, dedupe, presence, late join, persistence",
+            "1 and then \"200 200\""
+          ],
+          "model": "qwen3-coder-30b",
+          "answers": [
+            {
+              "example": 1,
+              "output": "NEXT 3"
+            },
+            {
+              "example": 2,
+              "output": "COMPOSE"
+            },
+            {
+              "example": 3,
+              "output": "COMPOSE OVERWRITE"
+            },
+            {
+              "example": 4,
+              "output": "whiteboard: STOP step 2"
+            },
+            {
+              "example": 5,
+              "output": "whiteboard: STOP step 4"
+            },
+            {
+              "example": 6,
+              "output": "PORT 3124"
+            },
+            {
+              "example": 7,
+              "output": "whiteboard: STOP step 1"
+            },
+            {
+              "example": 8,
+              "output": "COMPOSE"
+            },
+            {
+              "example": 9,
+              "output": "whiteboard: STOP step 5"
+            },
+            {
+              "example": 10,
+              "output": "whiteboard: STOP step 3"
+            },
+            {
+              "example": 11,
+              "output": "NEXT 4"
+            },
+            {
+              "example": 12,
+              "output": "NEXT 5"
+            },
+            {
+              "example": 13,
+              "output": "NEXT 6"
+            },
+            {
+              "example": 14,
+              "output": "NEXT 3"
+            },
+            {
+              "example": 15,
+              "output": "whiteboard: STOP step 2"
+            },
+            {
+              "example": 16,
+              "output": "whiteboard: STOP step 5"
+            },
+            {
+              "example": 17,
+              "output": "whiteboard: STOP step 5"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "replay": {
+    "page_served_at_root": true,
+    "steps_ok": 17,
+    "steps_total": 17,
+    "failed_steps": [],
+    "final_state_from_snapshot_hook": "in sync",
+    "final_frames": {
+      "pct_pixels_differ": 0.28,
+      "windows_look_identical": true,
+      "pct_pixels_with_content_in_A": 5.63,
+      "method": "final frame of A vs B, 320x180 RGB, below toolbar, any channel |delta|>30; <0.5% = identical"
+    },
+    "seconds_to_sync_after_reconnect": 0.0
+  },
+  "files": {
+    "window_A": "recording/A.mp4",
+    "window_B": "recording/B.mp4",
+    "transcript": "transcript.jsonl",
+    "code": "app/"
+  }
+}

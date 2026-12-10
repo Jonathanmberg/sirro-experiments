@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whiteboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="board"></canvas>
+  <div id="notes"></div>
+  <div id="cursors"></div>
+
+  <div id="toolbar">
+    <div class="colors" role="group" aria-label="Stroke colour">
+      <button class="color selected" data-color="#111111" style="--c:#111111" title="Black"></button>
+      <button class="color" data-color="#e63946" style="--c:#e63946" title="Red"></button>
+      <button class="color" data-color="#1d70e0" style="--c:#1d70e0" title="Blue"></button>
+      <button class="color" data-color="#2a9d4b" style="--c:#2a9d4b" title="Green"></button>
+    </div>
+    <span class="sep"></span>
+    <button data-testid="add-note">+ Note</button>
+    <button data-testid="undo" title="Undo your last action (Ctrl/Cmd+Z)">Undo</button>
+    <span class="sep"></span>
+    <button data-testid="offline-toggle">Go offline</button>
+    <span data-testid="status" id="status" data-state="offline">offline</span>
+    <span id="me"></span>
+  </div>
+
+  <script src="crdt.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

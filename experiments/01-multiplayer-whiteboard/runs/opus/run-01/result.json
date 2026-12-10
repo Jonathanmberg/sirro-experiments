@@ -1,0 +1,86 @@
+{
+  "duration_api_ms": 458791,
+  "stop_reason": "end_turn",
+  "session_id": "e1684630-fe7a-476c-b959-e1a1cae8b648",
+  "total_cost_usd": 1.9339458000000005,
+  "usage": {
+    "input_tokens": 42,
+    "cache_creation_input_tokens": 76451,
+    "cache_read_input_tokens": 1138149,
+    "output_tokens": 54727,
+    "output_tokens_details": {
+      "thinking_tokens": 23828
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 76451,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 42,
+      "outputTokens": 54727,
+      "cacheReadInputTokens": 1138149,
+      "cacheCreationInputTokens": 76451,
+      "webSearchRequests": 0,
+      "costUSD": 1.9339458000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 23828,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "is_error": false,
+  "num_turns": 30,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've built the whiteboard and `npm install && npm start` works. I couldn't open it in a real browser: the sandbox stops Chromium from launching. So the full two-window flow has been tested in a simulated browser (jsdom) running the real client code against the real server, but nobody has drawn on it with a mouse yet.\n\n**Test results:**\n- **Merge tests** (`npm test`): the same edits delivered in hundreds of random orders, with duplicates, always produce the same snapshot. This includes a fuzz test where three users type, delete, move and draw. Concurrent typing in one note keeps everyone's characters with none lost or duplicated, and same-clock moves are decided by user id.\n- **Server test** (`npm test`): edits are relayed live, duplicates are ignored, cursors show up, late joiners get the full board, and the board survives a server restart.\n- **Two-window scenario** (one-off jsdom script, deleted afterwards): two windows draw and pick colours, and one adds a note. One window goes offline, types into the note, draws, undoes and draws again, while the other edits the same note and drags it. After reconnecting both snapshots match and the note reads `Bob: Hello Alice`. Undo after reconnecting removed an offline stroke and the offline typing for everyone, and undo only touched the user's own work. A late joiner matched, and both users typing at the same spot while offline converged.\n\n**How the merge works** (full detail in `README.md`):\n- Every change is an operation stamped with a logical clock (a counter plus the user's id). The board is built only from the set of operations each window holds, so arrival order doesn't matter.\n- Strokes are add-only, so they never overwrite each other.\n- Note position: the move with the latest logical clock wins, and ties go to the higher user id.\n- Note text: each character remembers the character it was typed after. Each person's run of text stays together, and deleted characters stay as hidden placeholders so text typed next to them still has a place to go.\n- Undo adds a new operation (hide, move back, delete or re-insert) instead of rewinding history. That's why it only touches your own work and still works for things you did offline.\n- On reconnect, the server sends its full log and the client sends back everything the server is missing. That covers offline edits and anything the server lost in a crash before saving.\n\nThe code is in `server.js`, `public/crdt.js` (the merge logic) and `public/app.js` (the UI).\n\n**Limitations:**\n- Undo history is lost on page reload.\n- Offline edits are lost if the window is closed before it reconnects.\n- The saved log keeps every keystroke and is never compacted.\n- There's no redo, no way to delete a note, and no pan or zoom.\n\n**Things to know:**\n- **Leftover server:** my test server is still running on port 3456 because the sandbox wouldn't let me stop it. Run `kill $(lsof -ti tcp:3456)` to stop it.\n- **Sirro:** the Sirro tools weren't available in this session, so I couldn't check the library for existing pieces before building. If you want them, check that the Sirro MCP connection is enabled (in Claude Code, `/mcp`), then refresh the session.",
+  "ttft_ms": 199266,
+  "type": "result",
+  "duration_ms": 474269,
+  "uuid": "1ceba690-3e45-4c4b-8f98-85c7113f9d5e",
+  "ttft_stream_ms": 798,
+  "time_to_request_ms": 39,
+  "first_content_frame_ms": 799,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

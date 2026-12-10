@@ -1,0 +1,41 @@
+{
+  "arm": "opus",
+  "run": "run-01",
+  "model": "claude-opus-5-5",
+  "build": {
+    "wall_time_s": 474.9,
+    "wall_time_min": 7.9,
+    "hit_time_limit": false,
+    "turns": 30,
+    "finished_without_error": true,
+    "input_tokens": 42,
+    "output_tokens": 54727,
+    "cache_read_tokens": 1138149,
+    "cache_write_tokens": 76451,
+    "total_tokens": 1269369,
+    "cost_usd": 1.9339458000000005,
+    "cost_basis": "Anthropic API list price, as reported by Claude Code",
+    "sirro_tool_calls": 0,
+    "sirro_calls": []
+  },
+  "replay": {
+    "page_served_at_root": true,
+    "steps_ok": 17,
+    "steps_total": 17,
+    "failed_steps": [],
+    "final_state_from_snapshot_hook": "in sync",
+    "final_frames": {
+      "pct_pixels_differ": 0.28,
+      "windows_look_identical": true,
+      "pct_pixels_with_content_in_A": 5.63,
+      "method": "final frame of A vs B, 320x180 RGB, below toolbar, any channel |delta|>30; <0.5% = identical"
+    },
+    "seconds_to_sync_after_reconnect": 0.1
+  },
+  "files": {
+    "window_A": "recording/A.mp4",
+    "window_B": "recording/B.mp4",
+    "transcript": "transcript.jsonl",
+    "code": "app/"
+  }
+}

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Whiteboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            background-color: #f5f5f5;
+        }
+
+        #toolbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        #toolbar button {
+            margin-right: 15px;
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #toolbar button:hover {
+            background: #f0f0f0;
+        }
+
+        #toolbar button.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        #color-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .color-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .color-btn.active {
+            border-color: #333;
+            transform: scale(1.1);
+        }
+
+        #status {
+            margin-left: auto;
+            font-weight: bold;
+        }
+
+        #board-container {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        #board {
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+
+        .note {
+            position: absolute;
+            min-width: 150px;
+            min-height: 100px;
+            background: #fff9c4;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .note-header {
+            padding: 8px 12px;
+            background: #ffeb3b;
+            cursor: move;
+            border-bottom: 1px solid #ffc107;
+        }
+
+        .note-text {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .note-text:focus {
+            background: #fff;
+        }
+
+        .cursor {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .cursor-name {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .cursor-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar">
+        <div id="color-buttons">
+            <div class="color-btn active" data-color="#111111"></div>
+            <div class="color-btn" data-color="#e63946"></div>
+            <div class="color-btn" data-color="#1d70e0"></div>
+            <div class="color-btn" data-color="#2a9d4b"></div>
+        </div>
+        <button data-testid="add-note">Add Note</button>
+        <button data-testid="undo">Undo</button>
+        <button data-testid="offline-toggle">Toggle Offline</button>
+        <div id="status">online</div>
+    </div>
+
+    <div id="board-container">
+        <canvas id="board"></canvas>
+    </div>
+
+    <script>
+        // Global variables
+        let ws = null;
+        let isOnline = true;
+        let currentColor = '#111111';
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let currentStroke = [];
+        let canvas = null;
+        let ctx = null;
+        let userId = null;
+        let userColor = null;
+        let cursorTimeouts = {};
+
+        // DOM Elements
+        const toolbar = document.getElementById('toolbar');
+        const boardContainer = document.getElementById('board-container');
+        const board = document.getElementById('board');
+        const statusElement = document.getElementById('status');
+        const colorButtons = document.querySelectorAll('.color-btn');
+        const addNoteButton = document.querySelector('[data-testid="add-note"]');
+        const undoButton = document.querySelector('[data-testid="undo"]');
+        const offlineToggle = document.querySelector('[data-testid="offline-toggle"]');
+
+        // Initialize canvas
+        function initCanvas() {
+            canvas = board;
+            ctx = canvas.getContext('2d');
+
+            // Set canvas size to match container
+            function resizeCanvas() {
+                canvas.width = boardContainer.clientWidth;
+                canvas.height = boardContainer.clientHeight;
+            }
+
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Set initial drawing styles
+            ctx.lineJoin = 'round';
+            ctx.lineCap = 'round';
+            ctx.lineWidth = 3;
+        }
+
+        // Connect to WebSocket server
+        function connect() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}`;
+            ws = new WebSocket(wsUrl);
+
+            ws.onopen = () => {
+                console.log('Connected to server');
+                isOnline = true;
+                updateStatus();
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                handleMessage(data);
+            };
+
+            ws.onclose = () => {
+                console.log('Disconnected from server');
+                isOnline = false;
+                updateStatus();
+            };
+
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+                isOnline = false;
+                updateStatus();
+            };
+        }
+
+        // Handle messages from server
+        function handleMessage(data) {
+            switch (data.type) {
+                case 'init':
+                    console.log('Received initial board state');
+                    userId = data.userId;
+                    initializeBoard(data.board);
+                    break;
+                case 'stroke':
+                    drawStroke(data.stroke);
+                    break;
+                case 'note-add':
+                    addNoteElement(data.note);
+                    break;
+                case 'note-move':
+                    moveNoteElement(data.noteId, data.x, data.y);
+                    break;
+                case 'note-edit':
+                    updateNoteText(data.noteId, data.text);
+                    break;
+                case 'undo':
+                    undoLastStroke(data.strokeId);
+                    break;
+                case 'user-left':
+                    removeUserCursor(data.userId);
+                    break;
+                case 'cursor-update':
+                    updateUserCursor(data.userId, data.x, data.y);
+                    break;
+            }
+        }
+
+        // Initialize the board with initial state
+        function initializeBoard(initialBoard) {
+            // Clear existing strokes and notes
+            clearCanvas();
+
+            // Draw initial strokes
+            initialBoard.strokes.forEach(stroke => {
+                drawStroke(stroke);
+            });
+
+            // Create initial notes
+            initialBoard.notes.forEach(note => {
+                addNoteElement(note);
+            });
+        }
+
+        // Drawing functions
+        function startDrawing(e) {
+            if (!isOnline) return;
+
+            isDrawing = true;
+            const rect = board.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            lastX = x;
+            lastY = y;
+            currentStroke = [{x, y}];
+
+            // Send cursor position to server
+            sendCursorPosition(x, y);
+        }
+
+        function draw(e) {
+            if (!isDrawing || !isOnline) return;
+
+            const rect = board.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Draw line segment
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.strokeStyle = currentColor;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Add point to current stroke
+            currentStroke.push({x, y});
+
+            // Send cursor position to server
+            sendCursorPosition(x, y);
+
+            lastX = x;
+            lastY = y;
+        }
+
+        function stopDrawing() {
+            if (!isDrawing || !isOnline) return;
+
+            isDrawing = false;
+
+            // Send stroke to server
+            if (currentStroke.length > 0) {
+                ws.send(JSON.stringify({
+                    type: 'stroke',
+                    points: currentStroke,
+                    color: currentColor
+                }));
+            }
+
+            currentStroke = [];
+        }
+
+        // Draw a stroke from server data
+        function drawStroke(stroke) {
+            if (!stroke.points || stroke.points.length < 2) return;
+
+            ctx.beginPath();
+            ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+
+            for (let i = 1; i < stroke.points.length; i++) {
+                ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+            }
+
+            ctx.strokeStyle = stroke.color;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        }
+
+        // Clear canvas
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Note management
+        function addNoteElement(note) {
+            const noteElement = document.createElement('div');
+            noteElement.className = 'note';
+            noteElement.id = `note-${note.id}`;
+            noteElement.style.left = `${note.x}px`;
+            noteElement.style.top = `${note.y}px`;
+
+            noteElement.innerHTML = `
+                <div class="note-header">Note</div>
+                <textarea class="note-text" data-note-id="${note.id}">${note.text}</textarea>
+            `;
+
+            boardContainer.appendChild(noteElement);
+
+            // Make note draggable
+            makeNoteDraggable(noteElement);
+
+            // Add event listeners for note text editing
+            const textArea = noteElement.querySelector('.note-text');
+            textArea.addEventListener('input', (e) => {
+                if (isOnline) {
+                    ws.send(JSON.stringify({
+                        type: 'note-edit',
+                        noteId: note.id,
+                        text: e.target.value
+                    }));
+                }
+            });
+        }
+
+        function makeNoteDraggable(noteElement) {
+            const header = noteElement.querySelector('.note-header');
+            let offsetX = 0;
+            let offsetY = 0;
+            let isDragging = false;
+
+            header.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                const rect = noteElement.getBoundingClientRect();
+                offsetX = e.clientX - rect.left;
+                offsetY = e.clientY - rect.top;
+
+                noteElement.style.zIndex = '1000';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging || !isOnline) return;
+
+                const x = e.clientX - offsetX;
+                const y = e.clientY - offsetY;
+
+                noteElement.style.left = `${x}px`;
+                noteElement.style.top = `${y}px`;
+
+                // Send move to server
+                ws.send(JSON.stringify({
+                    type: 'note-move',
+                    noteId: noteElement.id.replace('note-', ''),
+                    x: x,
+                    y: y
+                }));
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                noteElement.style.zIndex = '';
+            });
+        }
+
+        function moveNoteElement(noteId, x, y) {
+            const noteElement = document.getElementById(`note-${noteId}`);
+            if (noteElement) {
+                noteElement.style.left = `${x}px`;
+                noteElement.style.top = `${y}px`;
+            }
+        }
+
+        function updateNoteText(noteId, text) {
+            const noteElement = document.getElementById(`note-${noteId}`);
+            if (noteElement) {
+                const textArea = noteElement.querySelector('.note-text');
+                textArea.value = text;
+            }
+        }
+
+        // Undo functionality
+        function undoLastStroke() {
+            // Remove the last stroke from canvas
+            clearCanvas();
+
+            // Redraw all strokes except the last one
+            // This is a simplified version - in a real implementation we'd track
+            // the actual strokes to undo properly
+            if (ws && isOnline) {
+                ws.send(JSON.stringify({
+                    type: 'undo'
+                }));
+            }
+        }
+
+        // Cursor management
+        function sendCursorPosition(x, y) {
+            if (ws && isOnline) {
+                ws.send(JSON.stringify({
+                    type: 'cursor',
+                    x: x,
+                    y: y
+                }));
+            }
+        }
+
+        function updateUserCursor(userId, x, y) {
+            // Remove existing cursor for this user
+            removeUserCursor(userId);
+
+            // Create new cursor element
+            const cursor = document.createElement('div');
+            cursor.className = 'cursor';
+            cursor.id = `cursor-${userId}`;
+            cursor.style.left = `${x}px`;
+            cursor.style.top = `${y}px`;
+
+            cursor.innerHTML = `
+                <div class="cursor-dot"></div>
+                <div class="cursor-name">${userId.substring(0, 4)}</div>
+            `;
+
+            boardContainer.appendChild(cursor);
+
+            // Clear timeout if exists
+            if (cursorTimeouts[userId]) {
+                clearTimeout(cursorTimeouts[userId]);
+            }
+
+            // Remove cursor after delay
+            cursorTimeouts[userId] = setTimeout(() => {
+                removeUserCursor(userId);
+            }, 3000);
+        }
+
+        function removeUserCursor(userId) {
+            const cursor = document.getElementById(`cursor-${userId}`);
+            if (cursor) {
+                cursor.remove();
+            }
+            if (cursorTimeouts[userId]) {
+                clearTimeout(cursorTimeouts[userId]);
+                delete cursorTimeouts[userId];
+            }
+        }
+
+        // UI Updates
+        function updateStatus() {
+            statusElement.textContent = isOnline ? 'online' : 'offline';
+            statusElement.style.color = isOnline ? 'green' : 'red';
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Color selection
+            colorButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    colorButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentColor = btn.dataset.color;
+                });
+            });
+
+            // Add note button
+            addNoteButton.addEventListener('click', () => {
+                if (!isOnline) return;
+
+                const centerX = boardContainer.clientWidth / 2;
+                const centerY = boardContainer.clientHeight / 2;
+
+                ws.send(JSON.stringify({
+                    type: 'note-add',
+                    x: centerX,
+                    y: centerY
+                }));
+            });
+
+            // Undo button
+            undoButton.addEventListener('click', undoLastStroke);
+
+            // Offline toggle
+            offlineToggle.addEventListener('click', () => {
+                if (isOnline) {
+                    // Close connection
+                    ws.close();
+                } else {
+                    // Reconnect
+                    connect();
+                }
+            });
+
+            // Drawing events
+            board.addEventListener('mousedown', startDrawing);
+            board.addEventListener('mousemove', draw);
+            board.addEventListener('mouseup', stopDrawing);
+            board.addEventListener('mouseout', stopDrawing);
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+                    e.preventDefault();
+                    undoLastStroke();
+                }
+            });
+        }
+
+        // Expose snapshot function to window
+        window.__board = {
+            snapshot: () => {
+                // Collect all strokes
+                const strokes = [];
+                // Note: In a real implementation, we'd collect actual stroke data
+                // For now, we'll return a simplified representation
+
+                // Collect notes
+                const notes = [];
+                document.querySelectorAll('.note').forEach(noteEl => {
+                    const noteId = noteEl.id.replace('note-', '');
+                    const textArea = noteEl.querySelector('.note-text');
+                    const x = parseInt(noteEl.style.left);
+                    const y = parseInt(noteEl.style.top);
+
+                    notes.push({
+                        id: noteId,
+                        x: x,
+                        y: y,
+                        text: textArea.value
+                    });
+                });
+
+                return {
+                    strokes: [], // Simplified - in a real implementation we'd collect actual stroke data
+                    notes: notes.sort((a, b) => a.id.localeCompare(b.id))
+                };
+            }
+        };
+
+        // Initialize everything
+        function init() {
+            initCanvas();
+            setupEventListeners();
+            connect();
+        }
+
+        // Start when page loads
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
